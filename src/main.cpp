@@ -13,7 +13,7 @@
 #include "pins.h"
 #include "DetecteursBoutons.h"
 #include "BoutonInterruption.h"
-#include "ChienDeGarde.h"
+#include "Watchdog.h"
 #include "EtatPartage.h"
 #include "InterfaceWeb.h"
 #include "Types.h"
@@ -52,7 +52,7 @@ static QueueHandle_t fileMessages = nullptr;
 static TaskHandle_t handleTacheIntersection = nullptr;
 static TaskHandle_t handleTacheMoniteur = nullptr;
 static EtatPartage etatPartage;
-static ChienDeGarde chienDeGarde;
+static Watchdog watchdog;
 static InterfaceWeb interfaceWeb(etatPartage, &handleTacheIntersection);
 static bool watchdogMaterielActif = false;
 static ModeFonctionnement modeActif = ModeFonctionnement::NORMAL;
@@ -196,7 +196,7 @@ static void publierEtatSecurite(ModeFonctionnement mode, uint8_t demandes) {
 static bool traiterNotifications(uint8_t demandes, uint32_t notifications) {
   if ((notifications & NOTIF_WATCHDOG) != 0) {
     if (!etatPartage.definirDefaut(true)) {
-      Serial.println("[ETAT] ERREUR: activation du defaut watchdog impossible.");
+      Serial.println("[ETAT] ERREUR: activation du defaut Watchdog impossible.");
     }
     publierEtatSecurite(ModeFonctionnement::DEFAUT_WATCHDOG, demandes);
     Serial.println("[SECURITE] Watchdog: tout rouge, attente d'une reinitialisation.");
@@ -211,7 +211,7 @@ static bool traiterNotifications(uint8_t demandes, uint32_t notifications) {
 
   if ((notifications & NOTIF_REINIT) != 0) {
     if (!etatPartage.definirDefaut(false)) {
-      Serial.println("[ETAT] ERREUR: effacement du defaut watchdog impossible.");
+      Serial.println("[ETAT] ERREUR: effacement du defaut Watchdog impossible.");
     }
     detecteursBoutons.reinitialiser();
     publierEtatSecurite(ModeFonctionnement::NORMAL, demandes);
@@ -255,7 +255,7 @@ static bool traiterNotificationsEnAttente(uint8_t demandes) {
 
 static void attendreModeSpecial(uint8_t& demandes) {
   while (modeActif != ModeFonctionnement::NORMAL) {
-    chienDeGarde.battre();
+    watchdog.battre();
     uint32_t notifications = 0;
     if (xTaskNotifyWait(0, UINT32_MAX, &notifications,
                         pdMS_TO_TICKS(PERIODE_SUPERVISION_MS)) == pdTRUE) {
@@ -356,7 +356,7 @@ static void attendrePhase(uint8_t indexPhase, uint32_t dureeMs,
   TickType_t prochainePublication = debut;
 
   while (static_cast<int32_t>(xTaskGetTickCount() - fin) < 0) {
-    chienDeGarde.battre();
+    watchdog.battre();
     if (traiterNotificationsEnAttente(demandes)) {
       phaseInterrompue = true;
       return;
@@ -451,8 +451,8 @@ static void tacheIntersection(void* parametre) {
   uint8_t index = 0;
   uint8_t demandes = 0;
   uint8_t demandesPietonnesPourReduction = 0;
-  if (watchdogMaterielActif && !chienDeGarde.abonnerTacheCourante()) {
-    Serial.println("[WDT] ERREUR: tache intersection non abonne au watchdog materiel.");
+  if (watchdogMaterielActif && !watchdog.abonnerTacheCourante()) {
+    Serial.println("[WDT] ERREUR: tache intersection non abonne au Watchdog materiel.");
   }
   for (;;) {
     if (traiterNotificationsEnAttente(demandes)) {
@@ -504,8 +504,8 @@ static void tacheIntersection(void* parametre) {
 }
 
 static void tacheMoniteur(void* parametre) {
-  if (watchdogMaterielActif && !chienDeGarde.abonnerSuperviseur()) {
-    Serial.println("[WDT] ERREUR: tache moniteur non abonne au watchdog materiel.");
+  if (watchdogMaterielActif && !watchdog.abonnerSuperviseur()) {
+    Serial.println("[WDT] ERREUR: tache moniteur non abonne au Watchdog materiel.");
   }
   MessageMoniteur message;
   bool defautSignale = false;
@@ -562,16 +562,16 @@ static void tacheMoniteur(void* parametre) {
       }
     }
 
-    if (watchdogMaterielActif && !chienDeGarde.battreSuperviseur()) {
-      Serial.println("[WDT] ERREUR: battement du watchdog materiel impossible.");
+    if (watchdogMaterielActif && !watchdog.battreSuperviseur()) {
+      Serial.println("[WDT] ERREUR: battement du Watchdog materiel impossible.");
       watchdogMaterielActif = false;
     }
 
-    if (chienDeGarde.enRetard() && !defautSignale) {
+    if (watchdog.enRetard() && !defautSignale) {
       defautSignale = true;
       Serial.println("[WDT] Tache intersection en retard; application du tout rouge.");
       if (!etatPartage.definirDefaut(true)) {
-        Serial.println("[ETAT] ERREUR: activation du defaut watchdog impossible.");
+        Serial.println("[ETAT] ERREUR: activation du defaut Watchdog impossible.");
       }
       if (buzzerDisponible) ledcWriteTone(CANAL_BUZZER_LEDC, 0);
       intersection.appliquerToutRouge();
@@ -585,22 +585,22 @@ static void tacheMoniteur(void* parametre) {
         etat.pietons[1] = false;
         etat.pietons[2] = false;
         etat.pietons[3] = false;
-        etat.phase = "Tout rouge - watchdog";
+        etat.phase = "Tout rouge - Watchdog";
         etat.indexPhase = PH_TOUT_ROUGE_1;
         etat.mode = ModeFonctionnement::DEFAUT_WATCHDOG;
         etat.resteMs = 0;
         etat.defaut = true;
         if (!etatPartage.publier(etat)) {
-          Serial.println("[ETAT] ERREUR: publication du defaut watchdog impossible.");
+          Serial.println("[ETAT] ERREUR: publication du defaut Watchdog impossible.");
         }
       } else {
-        Serial.println("[ETAT] ERREUR: lecture impossible apres defaut watchdog.");
+        Serial.println("[ETAT] ERREUR: lecture impossible apres defaut Watchdog.");
       }
 
       if (handleTacheIntersection != nullptr) {
         xTaskNotify(handleTacheIntersection, NOTIF_WATCHDOG, eSetBits);
       }
-    } else if (!chienDeGarde.enRetard()) {
+    } else if (!watchdog.enRetard()) {
       defautSignale = false;
     }
   }
@@ -631,11 +631,11 @@ void setup() {
     for (;;) delay(1000);
   }
 
-  watchdogMaterielActif = chienDeGarde.begin(WDT_MATERIEL_S);
+  watchdogMaterielActif = watchdog.begin(WDT_MATERIEL_S);
   if (!watchdogMaterielActif) {
-    Serial.println("[WDT] AVERTISSEMENT: watchdog materiel indisponible; logiciel actif.");
+    Serial.println("[WDT] AVERTISSEMENT: Watchdog materiel indisponible; logiciel actif.");
   }
-  chienDeGarde.declarer(WDT_LOGICIEL_MS);
+  watchdog.declarer(WDT_LOGICIEL_MS);
 
   if (xTaskCreatePinnedToCore(tacheIntersection, "Intersection",
                               PILE_TACHE_OCTETS, nullptr,

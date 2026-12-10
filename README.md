@@ -26,7 +26,7 @@ pas effectues par la compilation.
 - La page Web affiche le compte a rebours de marche et de fin de passage pour
   chaque traverse pietonne avec des chiffres a sept segments.
 - Les modes urgence et conflit mettent tous les feux au rouge. L'urgence se
-  termine par une seconde commande; le conflit et le defaut watchdog exigent
+  termine par une seconde commande; le conflit et le defaut Watchdog exigent
   une reinitialisation.
 - Le moniteur serie rapporte les phases, les demandes, les reductions et les
   changements de mode.
@@ -42,9 +42,9 @@ valeurs locales est ignore par Git.
 Apres configuration, generer et televerser l'image LittleFS avec
 `pio run -t buildfs` et `pio run -t uploadfs`. Les commandes Web permettent
 d'activer/desactiver l'urgence, de simuler un conflit, de reinitialiser le
-systeme et de tester le watchdog logiciel.
+systeme et de tester le Watchdog logiciel.
 
-Le watchdog logiciel surveille la tache d'intersection; le watchdog materiel
+Le Watchdog logiciel surveille la tache d'intersection; le Watchdog materiel
 est configure a 15 secondes et peut redemarrer l'ESP32 si une tache surveillee
 ne reprend pas son execution.
 
@@ -63,6 +63,6 @@ La correspondance des broches suit le [guide officiel ESP32-S3-DevKitM-1](https:
 
 Le build ne prouve pas le comportement electrique. Tester sur la maquette les
 huit boutons, le tout-rouge, les deux modes de securite, le defaut simule du
-watchdog, le buzzer et le compte a rebours Web. Televerser egalement l'image
+Watchdog, le buzzer et le compte a rebours Web. Televerser egalement l'image
 LittleFS (`pio run -t uploadfs`) pour actualiser la page. Ajouter les noms des
 auteurs, le schema et le rapport demandes par le cours avant la remise.

@@ -3,7 +3,7 @@
 const NOMS_BOUTONS = ['Véhicule O (gauche)', 'Véhicule N', 'Véhicule E (gauche)', 'Véhicule S',
                       'Piéton O', 'Piéton N', 'Piéton E', 'Piéton S'];
 const MODES = { NORMAL: 'Normal', URGENCE: "Véhicule d'urgence", CONFLIT: 'Conflit : tout rouge',
-                DEFAUT_WATCHDOG: 'Défaut watchdog' };
+                DEFAUT_WATCHDOG: 'Défaut Watchdog' };
 const CODE = { r: 1, j: 2, v: 3, f: 4 };
 const DUREES = [6000, 1000, 15000, 3000, 1000, 12000, 3000, 1000];
 const SEGMENTS_CHIFFRES = {

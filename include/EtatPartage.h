@@ -19,7 +19,7 @@ struct EtatSysteme {
   uint32_t resteMs;           // temps restant dans la phase (minuterie)
   uint8_t demandes;           // boutons appuyes en attente (PB0..PB7)
   uint32_t compteurs[8];      // nombre d'appuis par bouton (statistiques)
-  bool defaut;                // watchdog logiciel declenche
+  bool defaut;                // Watchdog logiciel declenche
 };
 
 class EtatPartage {
