@@ -1,0 +1,47 @@
+:root { --fond:#f4f5f7; --carte:#fff; --txt:#1c1f24; --mut:#6b7280; --off:#d1d5db; --trait:#e5e7eb;
+        --herbe:#8fd47f; --route:#454b55; --boitier:#14161a; --accent:#e0457b; }
+@media (prefers-color-scheme: dark) {
+  :root { --fond:#14161a; --carte:#1e2127; --txt:#e8eaed; --mut:#9aa0a6; --off:#3a3f47; --trait:#2c3038;
+          --herbe:#2f6b3f; --route:#3a3f47; --boitier:#0b0c0e; --accent:#ff7aa8; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family:system-ui,sans-serif; background:linear-gradient(180deg, #dff1ff, #fff3d6) fixed; color:var(--txt); }
+@media (prefers-color-scheme: dark) { body { background:linear-gradient(180deg, #14202b, #2a1f33) fixed; } }
+header { display:flex; justify-content:space-between; align-items:baseline; padding:16px 20px; }
+h1 { font-size:1.4rem; margin:0; color:var(--accent); } h2 { font-size:1rem; margin:0; }
+#duree, .tag, .legende { color:var(--mut); font-size:.85rem; }
+.tag { margin:8px 0 0; } .legende { margin:10px 0 0; font-size:.75rem; }
+main { max-width:860px; margin:0 auto; padding:0 16px 32px; display:grid; gap:16px; }
+.carte { background:var(--carte); border:1px solid var(--trait); border-top:5px solid var(--accent); border-radius:14px; padding:16px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+.carte:nth-child(2) { border-top-color:#2f80ed; } .carte:nth-child(3) { border-top-color:#f2994a; }
+.haut { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.badge { padding:3px 10px; border-radius:999px; font-size:.8rem; background:#16a34a22; color:#16a34a; }
+.badge.URGENCE { background:#2563eb22; color:#2563eb; }
+.badge.CONFLIT, .badge.DEFAUT_WATCHDOG { background:#dc262622; color:#dc2626; }
+#scene { display:block; width:100%; max-width:440px; margin:0 auto; border-radius:14px; border:4px solid #fff; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+#scene .herbe { fill:var(--herbe); } #scene .fen { fill:none; stroke:#fff6c9; stroke-width:9; stroke-dasharray:9 9; opacity:.9; } #scene .route { fill:var(--route); }
+#scene .ligne { stroke:#f5c542; stroke-width:3; stroke-dasharray:10 8; fill:none; }
+#scene .zebre { stroke:#fff; stroke-width:26; stroke-dasharray:5 6; fill:none; opacity:.85; }
+#scene .nom { fill:var(--mut); font-size:12px; font-weight:600; }
+#scene .boitier { fill:var(--boitier); }
+#scene .lampe { fill:var(--off); }
+#scene .lampe.on.r { fill:#ef4444; } #scene .lampe.on.j { fill:#f59e0b; }
+#scene .lampe.on.v, #scene .lampe.on.f { fill:#22c55e; }
+#scene .lampe.on { filter:drop-shadow(0 0 4px currentColor); }
+#scene .fleche { fill:var(--boitier); font-size:11px; font-weight:700; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+#scene .pieton rect { fill:var(--boitier); }
+#scene .pieton circle { fill:#ef4444; stroke:none; }
+#scene .pieton.marche circle { fill:#22c55e; }
+#scene .pieton.demande circle { stroke:#f59e0b; stroke-width:3; }
+.barre { height:6px; border-radius:3px; background:var(--off); margin-top:12px; overflow:hidden; }
+.barre i { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444); transition:width .4s linear; }
+.boutons { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+button { padding:10px 14px; border-radius:8px; border:2px solid transparent; background:var(--carte); color:#fff; cursor:pointer; font-size:.9rem; font-weight:600; }
+button[data-api=urgence] { background:#2f80ed; } button[data-api=conflit] { background:#f2994a; }
+button[data-api=reinit] { background:#27ae60; } button[data-api=blocage] { background:#9b51e0; }
+button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+button:focus-visible { outline:3px solid var(--txt); outline-offset:2px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:10px; }
+.stat { border:1px solid var(--trait); border-left:6px solid var(--accent); border-radius:10px; padding:8px 10px; font-size:.8rem; color:var(--mut); }
+.stat strong { display:block; font-size:1.3rem; color:var(--txt); }
+.stat:nth-child(-n+4) { border-left-color:#2f80ed; } .stat:nth-child(n+5) { border-left-color:#f2994a; }

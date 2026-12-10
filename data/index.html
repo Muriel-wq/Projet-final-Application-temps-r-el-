@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feux de circulation - ATR 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Feux de circulation</h1><span id="duree">-</span></header>
+  <main>
+    <section class="carte">
+      <div class="haut"><h2>Vérendrye - Gréber</h2><span id="mode" class="badge NORMAL">Normal</span></div>
+
+      <svg id="scene" viewBox="0 0 400 400" role="img" aria-label="Intersection avec les feux véhicules et piétons">
+        <rect class="herbe" width="400" height="400"/>
+        <rect x="10" y="10" width="95" height="95" rx="6" fill="#5b8def"/><rect class="fen" x="20" y="22" width="75" height="70"/>
+        <rect x="295" y="15" width="95" height="90" rx="6" fill="#ef6f9b"/><rect class="fen" x="305" y="27" width="75" height="66"/>
+        <rect x="10" y="295" width="95" height="90" rx="6" fill="#f5b942"/><rect class="fen" x="20" y="307" width="75" height="66"/>
+        <rect x="300" y="295" width="90" height="90" rx="6" fill="#9b6bd6"/><rect class="fen" x="310" y="307" width="70" height="66"/>
+        <circle cx="120" cy="30" r="11" fill="#2e9e4f"/><circle cx="278" cy="50" r="10" fill="#2e9e4f"/>
+        <circle cx="120" cy="365" r="11" fill="#2e9e4f"/><circle cx="278" cy="372" r="10" fill="#2e9e4f"/>
+        <rect class="route" x="150" y="0" width="100" height="400"/>
+        <rect class="route" x="0" y="150" width="400" height="100"/>
+        <path class="ligne" d="M200 0V150M200 250V400M0 200H150M250 200H400"/>
+        <path class="zebre" d="M125 150V250M275 150V250M150 125H250M150 275H250"/>
+        <g class="pieton" data-pieton="0"><rect x="113" y="254" width="24" height="24" rx="6"/><circle cx="125" cy="266" r="7"/></g>
+        <g class="pieton" data-pieton="1"><rect x="254" y="113" width="24" height="24" rx="6"/><circle cx="266" cy="125" r="7"/></g>
+        <g class="pieton" data-pieton="2"><rect x="263" y="122" width="24" height="24" rx="6"/><circle cx="275" cy="134" r="7"/></g>
+        <g class="pieton" data-pieton="3"><rect x="122" y="263" width="24" height="24" rx="6"/><circle cx="134" cy="275" r="7"/></g>
+        <g id="feux"></g>
+        <text class="nom" x="12" y="140">Ouest</text><text class="nom" x="388" y="268" text-anchor="end">Est</text>
+        <text class="nom" x="262" y="20">Nord</text><text class="nom" x="138" y="388" text-anchor="end">Sud</text>
+      </svg>
+
+      <div class="barre"><i id="barre"></i></div>
+      <p class="tag" id="phase">-</p>
+      <p class="tag" id="attente"></p>
+      <p class="tag" id="commande" aria-live="polite"></p>
+      <p class="legende">Flèche verte : virage à gauche protégé · cercle piéton vert : marche · cercle orangé : demande en attente</p>
+    </section>
+
+    <section class="carte">
+      <h2>Commandes</h2>
+      <div class="boutons">
+        <button data-api="urgence">Véhicule d'urgence (ON/OFF)</button>
+        <button data-api="conflit" class="alerte">Simuler un conflit</button>
+        <button data-api="reinit">Réinitialiser</button>
+        <button data-api="blocage" class="alerte">Simuler un blocage (watchdog)</button>
+      </div>
+    </section>
+
+    <section class="carte">
+      <h2>Statistiques de détection</h2>
+      <div id="stats" class="stats"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
