@@ -34,10 +34,26 @@
       </svg>
 
       <div class="minuteries-pietons" aria-label="Temps des traversées piétonnes">
-        <div><span>Traversée Ouest</span><strong data-timer="0">En attente</strong></div>
-        <div><span>Traversée Nord</span><strong data-timer="1">En attente</strong></div>
-        <div><span>Traversée Est</span><strong data-timer="2">En attente</strong></div>
-        <div><span>Traversée Sud</span><strong data-timer="3">En attente</strong></div>
+        <div class="minuterie-pieton">
+          <span>Traversée Ouest</span>
+          <div class="afficheur-segments" data-timer="0" role="timer" aria-label="Traversée Ouest, en attente" aria-live="off"></div>
+          <span class="etat-timer">En attente</span>
+        </div>
+        <div class="minuterie-pieton">
+          <span>Traversée Nord</span>
+          <div class="afficheur-segments" data-timer="1" role="timer" aria-label="Traversée Nord, en attente" aria-live="off"></div>
+          <span class="etat-timer">En attente</span>
+        </div>
+        <div class="minuterie-pieton">
+          <span>Traversée Est</span>
+          <div class="afficheur-segments" data-timer="2" role="timer" aria-label="Traversée Est, en attente" aria-live="off"></div>
+          <span class="etat-timer">En attente</span>
+        </div>
+        <div class="minuterie-pieton">
+          <span>Traversée Sud</span>
+          <div class="afficheur-segments" data-timer="3" role="timer" aria-label="Traversée Sud, en attente" aria-live="off"></div>
+          <span class="etat-timer">En attente</span>
+        </div>
       </div>
       <div class="barre"><i id="barre"></i></div>
       <p class="tag" id="phase">-</p>

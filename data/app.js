@@ -6,6 +6,19 @@ const MODES = { NORMAL: 'Normal', URGENCE: "Véhicule d'urgence", CONFLIT: 'Conf
                 DEFAUT_WATCHDOG: 'Défaut watchdog' };
 const CODE = { r: 1, j: 2, v: 3, f: 4 };
 const DUREES = [6000, 1000, 15000, 3000, 1000, 12000, 3000, 1000];
+const SEGMENTS_CHIFFRES = {
+  '0': 'abcdef',
+  '1': 'bc',
+  '2': 'abged',
+  '3': 'abgcd',
+  '4': 'fgbc',
+  '5': 'afgcd',
+  '6': 'afgecd',
+  '7': 'abc',
+  '8': 'abcdefg',
+  '9': 'abfgcd',
+  '-': 'g'
+};
 const DEMO = location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 let enDemo = DEMO;
 const DEBUT = Date.now();
@@ -35,6 +48,37 @@ dessinerFeu(70, 266, 0, ['f', 'r', 'j', 'v'], false);
 dessinerFeu(330, 134, 1, ['f', 'r', 'j', 'v'], false);
 dessinerFeu(134, 80, 2, ['r', 'j', 'v'], true);
 dessinerFeu(266, 320, 2, ['r', 'j', 'v'], true);
+
+function preparerMinuterieSegments(afficheur) {
+  for (let chiffre = 0; chiffre < 2; chiffre++) {
+    const conteneur = document.createElement('span');
+    conteneur.className = 'chiffre-segments';
+    for (const segment of 'abcdefg') {
+      const led = document.createElement('span');
+      led.className = 'segment';
+      led.dataset.segment = segment;
+      conteneur.appendChild(led);
+    }
+    afficheur.appendChild(conteneur);
+  }
+}
+
+function afficherSecondesSegments(afficheur, secondes) {
+  const texte = secondes === null
+    ? '--'
+    : String(Math.max(0, Math.min(99, secondes))).padStart(2, '0');
+  afficheur.querySelectorAll('.chiffre-segments').forEach((chiffre, index) => {
+    const allumes = SEGMENTS_CHIFFRES[texte[index]];
+    chiffre.querySelectorAll('.segment').forEach(segment => {
+      segment.classList.toggle('allume', allumes.includes(segment.dataset.segment));
+    });
+  });
+}
+
+document.querySelectorAll('[data-timer]').forEach(afficheur => {
+  preparerMinuterieSegments(afficheur);
+  afficherSecondesSegments(afficheur, null);
+});
 
 const PH = [
   ['Gauche protégé Ouest/Est', [4, 4, 1], 0, 0],
@@ -85,13 +129,28 @@ function afficher(s) {
   document.querySelectorAll('[data-timer]').forEach(timer => {
     const pieton = Number(timer.dataset.timer);
     const axeOuestEst = pieton === 0 || pieton === 2;
-    const phasesVertes = axeOuestEst ? [2, 3] : [5, 6];
+    const marche = axeOuestEst
+      ? s.feux[0] === CODE.v && s.feux[1] === CODE.v
+      : s.feux[2] === CODE.v;
+    const finPassage = axeOuestEst
+      ? s.feux[0] === CODE.j && s.feux[1] === CODE.j
+      : s.feux[2] === CODE.j;
     const demandeEnAttente = ((s.demandes >> (4 + pieton)) & 1) === 1;
-    if (phasesVertes.includes(s.index)) {
-      const etat = s.index === phasesVertes[0] ? 'Marche' : 'Fin du passage';
-      timer.textContent = `${etat} · ${Math.ceil(s.reste / 1000)} s`;
+    const etatTimer = timer.parentElement.querySelector('.etat-timer');
+    const nomTraverse = timer.parentElement.querySelector('span').textContent;
+    if (marche || finPassage) {
+      const secondes = Math.ceil(Math.max(0, s.reste) / 1000);
+      timer.dataset.etat = marche ? 'marche' : 'fin';
+      timer.setAttribute('aria-label',
+        `${nomTraverse} : ${marche ? 'marche' : 'fin du passage'}, ${secondes} secondes`);
+      etatTimer.textContent = marche ? 'Marche' : 'Fin du passage';
+      afficherSecondesSegments(timer, secondes);
     } else {
-      timer.textContent = demandeEnAttente ? 'Demande en attente' : 'En attente';
+      timer.dataset.etat = 'attente';
+      timer.setAttribute('aria-label',
+        `${nomTraverse} : ${demandeEnAttente ? 'demande en attente' : 'en attente'}`);
+      etatTimer.textContent = demandeEnAttente ? 'Demande en attente' : 'En attente';
+      afficherSecondesSegments(timer, null);
     }
   });
   const total = DUREES[s.index] || s.reste || 1;

@@ -24,7 +24,7 @@ pas effectues par la compilation.
 - GPIO47 pilote un piezo passif : bip lent pendant la marche pietonne, plus
   rapide pendant le clignotement de fin de passage, silencieux au rouge.
 - La page Web affiche le compte a rebours de marche et de fin de passage pour
-  chaque traverse pietonne.
+  chaque traverse pietonne avec des chiffres a sept segments.
 - Les modes urgence et conflit mettent tous les feux au rouge. L'urgence se
   termine par une seconde commande; le conflit et le defaut watchdog exigent
   une reinitialisation.
