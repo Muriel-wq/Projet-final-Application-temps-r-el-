@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feux de circulation – ATR 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PAGE DE DEMONSTRATION : a remplacer par la page de la partenaire (meme API : /api/etat) -->
+  <header><h1>Feux de circulation</h1><span id="duree">–</span></header>
+  <main>
+    <section class="carte">
+      <div class="haut"><h2>Vérendrye – Gréber</h2><span id="mode" class="badge NORMAL">Normal</span></div>
+      <div class="axes" id="axes"></div>
+      <div class="pietons" id="pietons"></div>
+      <p class="tag" id="phase">–</p>
+      <p class="tag" id="attente"></p>
+      <p class="tag" id="commande" aria-live="polite"></p>
+    </section>
+
+    <section class="carte">
+      <h2>Commandes</h2>
+      <div class="boutons">
+        <button data-api="urgence">🚑 Véhicule d'urgence (ON/OFF)</button>
+        <button data-api="conflit" class="alerte">⚠️ Simuler un conflit</button>
+        <button data-api="reinit">↺ Réinitialiser</button>
+        <button data-api="blocage" class="alerte">⏱ Simuler un blocage (watchdog)</button>
+      </div>
+    </section>
+
+    <section class="carte">
+      <h2>Statistiques de détection</h2>
+      <div id="stats" class="stats"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
