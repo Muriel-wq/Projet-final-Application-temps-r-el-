@@ -82,6 +82,18 @@ function afficher(s) {
   mode.className = 'badge ' + s.mode;
   document.getElementById('phase').textContent =
     'Phase : ' + s.phase + ' · temps restant : ' + (s.reste / 1000).toFixed(1) + ' s';
+  document.querySelectorAll('[data-timer]').forEach(timer => {
+    const pieton = Number(timer.dataset.timer);
+    const axeOuestEst = pieton === 0 || pieton === 2;
+    const phasesVertes = axeOuestEst ? [2, 3] : [5, 6];
+    const demandeEnAttente = ((s.demandes >> (4 + pieton)) & 1) === 1;
+    if (phasesVertes.includes(s.index)) {
+      const etat = s.index === phasesVertes[0] ? 'Marche' : 'Fin du passage';
+      timer.textContent = `${etat} · ${Math.ceil(s.reste / 1000)} s`;
+    } else {
+      timer.textContent = demandeEnAttente ? 'Demande en attente' : 'En attente';
+    }
+  });
   const total = DUREES[s.index] || s.reste || 1;
   document.getElementById('barre').style.width =
     Math.min(100, Math.max(0, 100 - s.reste / total * 100)) + '%';

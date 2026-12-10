@@ -20,6 +20,11 @@ constexpr uint32_t WDT_LOGICIEL_MS = 3000;
 constexpr uint32_t WDT_MATERIEL_S = 15;
 constexpr uint32_t WDT_BLOCAGE_SIM_MS = 5000;
 constexpr uint32_t PERIODE_SUPERVISION_MS = 100;
+constexpr uint32_t FREQUENCE_BUZZER_PIETON_HZ = 2200;
+constexpr uint32_t PERIODE_BIP_PIETON_MS = 1000;
+constexpr uint32_t DUREE_BIP_PIETON_MS = 150;
+constexpr uint32_t PERIODE_BIP_PIETON_CLIGNOTANT_MS = 250;
+constexpr uint32_t DUREE_BIP_PIETON_CLIGNOTANT_MS = 100;
 
 // ---------- FreeRTOS ----------
 constexpr uint8_t  TAILLE_FILE_MESSAGES  = 24;

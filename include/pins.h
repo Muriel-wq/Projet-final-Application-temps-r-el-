@@ -29,7 +29,7 @@
 #define PIN_PIETON_3      17   // PA6 traverse EST
 #define PIN_PIETON_4      16   // PA7 traverse SUD
 
-// Boutons PB de l'adaptateur raccordes a ces GPIO ESP32.
+// Boutons PB de l'adaptateur
 #define PIN_BOUTON_VEH_OUEST  1   // PB0 : vehicule Ouest, virage a gauche
 #define PIN_BOUTON_VEH_NORD   2   // PB1 : vehicule Nord
 #define PIN_BOUTON_VEH_EST    3   // PB2 : vehicule Est, virage a gauche
@@ -40,8 +40,10 @@
 #define PIN_BOUTON_PIET_SUD   9   // PB7 : traverse Sud
 #define PIN_RESET_BASCULE     10  // PC7 : RAZ 74LS279 active a l'etat bas
 
-// Boutons de securite actifs bas, raccordes entre GPIO et GND.
-// GPIO40-42 sont exposes sur J3; ne pas les utiliser avec un JTAG externe.
+// Boutons de securite actifs
 #define PIN_BOUTON_CONFLIT 40    // J3, broche 9
 #define PIN_BOUTON_URGENCE 41    // J3, broche 8
 #define PIN_BOUTON_REINIT  42    // J3, broche 7
+
+// Buzzer piezo passif pour les traverses pietonnes.
+#define PIN_BUZZER_PIETON 47

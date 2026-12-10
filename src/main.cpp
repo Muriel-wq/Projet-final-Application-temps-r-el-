@@ -55,6 +55,9 @@ static ChienDeGarde chienDeGarde;
 static InterfaceWeb interfaceWeb(etatPartage, &handleTacheIntersection);
 static bool watchdogMaterielActif = false;
 static ModeFonctionnement modeActif = ModeFonctionnement::NORMAL;
+static uint8_t phaseBuzzer = UINT8_MAX;
+static uint32_t debutPhaseBuzzerMs = 0;
+static bool buzzerActif = false;
 
 static constexpr uint8_t MASQUE_PB0 = 1U << 0;
 static constexpr uint8_t MASQUE_PB1 = 1U << 1;
@@ -80,6 +83,51 @@ static const char* const NOMS_BOUTONS[] = {
   "PB4 (pieton Ouest)", "PB5 (pieton Nord)",
   "PB6 (pieton Est)", "PB7 (pieton Sud)"
 };
+
+static void arreterBuzzer() {
+  if (buzzerActif) {
+    noTone(PIN_BUZZER_PIETON);
+    buzzerActif = false;
+  }
+  digitalWrite(PIN_BUZZER_PIETON, LOW);
+  phaseBuzzer = UINT8_MAX;
+}
+
+static void actualiserBuzzerPieton(uint8_t indexPhase) {
+  const Phase& phase = Intersection::phase(indexPhase);
+  const bool marche = phase.pietonsEstOuest == EtatPieton::MARCHE ||
+      phase.pietonsNordSud == EtatPieton::MARCHE;
+  const bool clignotant = phase.pietonsEstOuest == EtatPieton::CLIGNOTE ||
+      phase.pietonsNordSud == EtatPieton::CLIGNOTE;
+  if (!marche && !clignotant) {
+    arreterBuzzer();
+    return;
+  }
+
+  if (phaseBuzzer != indexPhase) {
+    if (buzzerActif) noTone(PIN_BUZZER_PIETON);
+    buzzerActif = false;
+    phaseBuzzer = indexPhase;
+    debutPhaseBuzzerMs = millis();
+  }
+
+  const uint32_t periode = marche
+      ? PERIODE_BIP_PIETON_MS
+      : PERIODE_BIP_PIETON_CLIGNOTANT_MS;
+  const uint32_t dureeBip = marche
+      ? DUREE_BIP_PIETON_MS
+      : DUREE_BIP_PIETON_CLIGNOTANT_MS;
+  const bool doitSonner =
+      (millis() - debutPhaseBuzzerMs) % periode < dureeBip;
+  if (doitSonner && !buzzerActif) {
+    tone(PIN_BUZZER_PIETON, FREQUENCE_BUZZER_PIETON_HZ);
+    buzzerActif = true;
+  } else if (!doitSonner && buzzerActif) {
+    noTone(PIN_BUZZER_PIETON);
+    buzzerActif = false;
+  }
+}
+
 #if defined(PIN_BOUTON_CONFLIT)
 static BoutonInterruption boutonConflit(
     PIN_BOUTON_CONFLIT, &handleTacheIntersection, NOTIF_CONFLIT);
@@ -125,6 +173,7 @@ static void publierEtat(uint8_t indexPhase, uint32_t resteMs,
 
 static void publierEtatSecurite(ModeFonctionnement mode, uint8_t demandes) {
   modeActif = mode;
+  arreterBuzzer();
   intersection.appliquerToutRouge();
 
   EtatSysteme etat = {};
@@ -309,6 +358,7 @@ static void attendrePhase(uint8_t indexPhase, uint32_t dureeMs,
       phaseInterrompue = true;
       return;
     }
+    actualiserBuzzerPieton(indexPhase);
 
     const uint8_t nouvellesDemandes = lireDemandesBoutons(
         indexPhase, demandes, demandesPietonnesPourReduction);
@@ -413,6 +463,7 @@ static void tacheIntersection(void* parametre) {
 
     const uint32_t dureePhaseMs = Intersection::phase(index).dureeMs;
     intersection.appliquerPhase(index);
+    actualiserBuzzerPieton(index);
     publierEtat(index, dureePhaseMs, demandes);
 
     const uint32_t debutMs = millis();
@@ -519,6 +570,8 @@ static void tacheMoniteur(void* parametre) {
       if (!etatPartage.definirDefaut(true)) {
         Serial.println("[ETAT] ERREUR: activation du defaut watchdog impossible.");
       }
+      noTone(PIN_BUZZER_PIETON);
+      digitalWrite(PIN_BUZZER_PIETON, LOW);
       intersection.appliquerToutRouge();
 
       EtatSysteme etat = {};
@@ -556,6 +609,8 @@ void setup() {
   intersection.begin();
 
   detecteursBoutons.begin();
+  pinMode(PIN_BUZZER_PIETON, OUTPUT);
+  digitalWrite(PIN_BUZZER_PIETON, LOW);
 
   if (!etatPartage.begin()) {
     intersection.appliquerToutRouge();
