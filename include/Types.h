@@ -1,6 +1,6 @@
 /*
  * Fichier : types.h
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff
  * Role    : Types communs (etats des feux).
  */
 #pragma once

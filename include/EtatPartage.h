@@ -1,8 +1,8 @@
 /*
  * Fichier : EtatPartage.h
- * Auteur  : [à compléter]
- * Role    : Etat de l'intersection partage entre la tache de l'intersection (qui ecrit)
- *           et le serveur web (qui lit). Protege par un MUTEX (protection de ressource).
+ * Auteur  : Jeff
+ * Role    : Etat de l'intersection partage entre la tache de l'intersection
+ *           et le serveur web . Protege par un MUTEX.
  */
 #pragma once
 #include <Arduino.h>

@@ -1,6 +1,6 @@
 /*
  * Fichier : Watchdog.h
- * Auteur  : [à compléter]
+ * Auteur  : Jeff
  * Role    : Watchdog a deux niveaux :
  *   1) logiciel : la tache de l'intersection "bat" regulierement ; la tache moniteur
  *      detecte un retard de plus de WDT_LOGICIEL_MS et passe en mode securite ;

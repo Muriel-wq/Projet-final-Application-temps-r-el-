@@ -1,6 +1,6 @@
 /*
  * Fichier : BoutonInterruption.cpp
- * Auteur  : [à compléter]
+ * Auteur  : Muriel
  */
 #include "BoutonInterruption.h"
 

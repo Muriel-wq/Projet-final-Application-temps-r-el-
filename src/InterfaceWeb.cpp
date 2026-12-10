@@ -1,6 +1,6 @@
 /*
  * Fichier : InterfaceWeb.cpp
- * Auteur  : [à compléter]
+ * Auteur  : Muriel
  */
 #include "InterfaceWeb.h"
 #include "config.h"

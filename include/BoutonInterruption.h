@@ -1,6 +1,6 @@
 /*
  * Fichier : BoutonInterruption.h
- * Auteur  : [à compléter]
+ * Auteur  : Muriel
  * Role    : Capteur - bouton gere par INTERRUPTION. L'ISR envoie une notification
  *           FreeRTOS a la tache cible (conflit, reinitialisation, urgence).
  */

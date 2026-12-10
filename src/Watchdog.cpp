@@ -1,6 +1,6 @@
 /*
  * Fichier : Watchdog.cpp
- * Auteur  : [à compléter]
+ * Auteur  : Jeff
  */
 #include "Watchdog.h"
 #include <esp_task_wdt.h>

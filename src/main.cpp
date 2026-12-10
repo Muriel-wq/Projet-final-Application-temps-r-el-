@@ -1,10 +1,9 @@
 /*
  * Fichier : main.cpp
- * Auteur  : A completer par l'equipe
+ * Auteur  : Jeff et Muriel
  * Role    : Point d'entree. Cree les taches FreeRTOS :
  *           - tacheIntersection (coeur 1) : deroule la sequence des feux
- *           - tacheMoniteur     (coeur 0) : recoit les changements de phase
- *                                           par une file d'attente et les affiche
+ *           - tacheMoniteur     (coeur 0) : recoit les changements de phase par une file d'attente et les affiche
  */
 #include <Arduino.h>
 #include <esp32-hal-ledc.h>

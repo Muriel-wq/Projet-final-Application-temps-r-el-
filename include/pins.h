@@ -1,6 +1,6 @@
 /*
  * Fichier : pins.h
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff
  * Role    : Attribution des broches GPIO de l'ESP32 vers la maquette.
  *           Toutes les sorties sont actives a l'etat haut (1 = LED allumee).
  */

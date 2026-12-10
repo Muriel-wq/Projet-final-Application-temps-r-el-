@@ -1,6 +1,6 @@
 /*
  * Fichier : FeuVehicule.h
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff
  * Role    : Actionneur - feu de circulation pour vehicules
  *           (rouge, jaune, vert et fleche de virage a gauche optionnelle).
  */

@@ -1,6 +1,6 @@
 /*
  * Fichier : DetecteursBoutons.cpp
- * Auteur  : [à compléter]
+ * Auteur  : Jeff
  */
 #include "DetecteursBoutons.h"
 #include "pins.h"

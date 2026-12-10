@@ -1,6 +1,6 @@
 /*
  * Fichier : Intersection.h
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff et Muriel
  * Role    : Regroupe les feux de l'intersection et definit la sequence
  *           sous forme d'un tableau de phases.
  */

@@ -1,6 +1,6 @@
 /*
  * Fichier : FeuVehicule.cpp
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff
  */
 #include "FeuVehicule.h"
 

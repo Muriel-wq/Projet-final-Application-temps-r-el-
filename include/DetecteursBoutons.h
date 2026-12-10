@@ -1,6 +1,6 @@
 /*
  * Fichier : DetecteursBoutons.h
- * Auteur  : [à compléter]
+ * Auteur  : Jeff
  * Role    : Capteurs - les 8 boutons de detection de la maquette (PB0 a PB7) :
  *           4 vehicules + 4 pietons. Chaque bouton passe par une bascule 74LS279
  *           qui memorise l'appui ; il faut ensuite la remettre a zero avec PC7.

@@ -1,6 +1,6 @@
 /*
  * Fichier : config.h
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff
  * Role    : Constantes de duree et de configuration FreeRTOS.
  */
 #pragma once

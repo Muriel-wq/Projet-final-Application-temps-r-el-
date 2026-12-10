@@ -1,6 +1,6 @@
 /*
  * Fichier : EtatPartage.cpp
- * Auteur  : [à compléter]
+ * Auteur  : Jeff
  */
 #include "EtatPartage.h"
 

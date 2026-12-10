@@ -1,6 +1,6 @@
 /*
  * Fichier : Intersection.cpp
- * Auteur  : [TON NOM]
+ * Auteur  : Jeff et Muriel
  */
 #include "Intersection.h"
 #include "pins.h"
@@ -8,7 +8,6 @@
 
 // Sequence complete. Un "tout rouge" d'une seconde separe chaque phase.
 static const Phase PHASES[] = {
-  // nom                       A=Ouest                B=Est                  C=Nord/Sud      pietons O/E          pietons N/S          duree
   {"Gauche protege Ouest/Est",  EtatFeu::ROUGE_FLECHE, EtatFeu::ROUGE_FLECHE, EtatFeu::ROUGE, EtatPieton::ARRET,   EtatPieton::ARRET,   DUREE_GAUCHE_OE_MS},
   {"Tout rouge",                EtatFeu::ROUGE,         EtatFeu::ROUGE,         EtatFeu::ROUGE, EtatPieton::ARRET,   EtatPieton::ARRET,   DUREE_TOUT_ROUGE_MS},
   {"Vert Ouest/Est",            EtatFeu::VERT,         EtatFeu::VERT,         EtatFeu::ROUGE, EtatPieton::MARCHE,  EtatPieton::ARRET,   DUREE_VERT_OE_MS},

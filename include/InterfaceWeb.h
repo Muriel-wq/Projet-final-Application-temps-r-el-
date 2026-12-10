@@ -1,6 +1,6 @@
 /*
  * Fichier : InterfaceWeb.h
- * Auteur  : [à compléter]
+ * Auteur  : Muriel
  * Role    : Serveur web (point d'acces Wi-Fi). Le HTML, le CSS et le JavaScript sont
  *           dans le dossier data/ (LittleFS). Le JavaScript lit /api/etat toutes les 500 ms.
  */
