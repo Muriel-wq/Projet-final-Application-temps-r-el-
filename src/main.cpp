@@ -7,6 +7,7 @@
  *                                           par une file d'attente et les affiche
  */
 #include <Arduino.h>
+#include <esp32-hal-ledc.h>
 #include "config.h"
 #include "Intersection.h"
 #include "pins.h"
@@ -58,6 +59,8 @@ static ModeFonctionnement modeActif = ModeFonctionnement::NORMAL;
 static uint8_t phaseBuzzer = UINT8_MAX;
 static uint32_t debutPhaseBuzzerMs = 0;
 static bool buzzerActif = false;
+static bool buzzerDisponible = false;
+static constexpr uint8_t CANAL_BUZZER_LEDC = 0;
 
 static constexpr uint8_t MASQUE_PB0 = 1U << 0;
 static constexpr uint8_t MASQUE_PB1 = 1U << 1;
@@ -85,15 +88,15 @@ static const char* const NOMS_BOUTONS[] = {
 };
 
 static void arreterBuzzer() {
-  if (buzzerActif) {
-    noTone(PIN_BUZZER_PIETON);
-    buzzerActif = false;
+  if (buzzerDisponible) {
+    ledcWriteTone(CANAL_BUZZER_LEDC, 0);
   }
-  digitalWrite(PIN_BUZZER_PIETON, LOW);
+  buzzerActif = false;
   phaseBuzzer = UINT8_MAX;
 }
 
 static void actualiserBuzzerPieton(uint8_t indexPhase) {
+  if (!buzzerDisponible) return;
   const Phase& phase = Intersection::phase(indexPhase);
   const bool marche = phase.pietonsEstOuest == EtatPieton::MARCHE ||
       phase.pietonsNordSud == EtatPieton::MARCHE;
@@ -105,7 +108,7 @@ static void actualiserBuzzerPieton(uint8_t indexPhase) {
   }
 
   if (phaseBuzzer != indexPhase) {
-    if (buzzerActif) noTone(PIN_BUZZER_PIETON);
+    if (buzzerActif) ledcWriteTone(CANAL_BUZZER_LEDC, 0);
     buzzerActif = false;
     phaseBuzzer = indexPhase;
     debutPhaseBuzzerMs = millis();
@@ -120,10 +123,10 @@ static void actualiserBuzzerPieton(uint8_t indexPhase) {
   const bool doitSonner =
       (millis() - debutPhaseBuzzerMs) % periode < dureeBip;
   if (doitSonner && !buzzerActif) {
-    tone(PIN_BUZZER_PIETON, FREQUENCE_BUZZER_PIETON_HZ);
+    ledcWriteTone(CANAL_BUZZER_LEDC, FREQUENCE_BUZZER_PIETON_HZ);
     buzzerActif = true;
   } else if (!doitSonner && buzzerActif) {
-    noTone(PIN_BUZZER_PIETON);
+    ledcWriteTone(CANAL_BUZZER_LEDC, 0);
     buzzerActif = false;
   }
 }
@@ -570,8 +573,7 @@ static void tacheMoniteur(void* parametre) {
       if (!etatPartage.definirDefaut(true)) {
         Serial.println("[ETAT] ERREUR: activation du defaut watchdog impossible.");
       }
-      noTone(PIN_BUZZER_PIETON);
-      digitalWrite(PIN_BUZZER_PIETON, LOW);
+      if (buzzerDisponible) ledcWriteTone(CANAL_BUZZER_LEDC, 0);
       intersection.appliquerToutRouge();
 
       EtatSysteme etat = {};
@@ -609,8 +611,13 @@ void setup() {
   intersection.begin();
 
   detecteursBoutons.begin();
-  pinMode(PIN_BUZZER_PIETON, OUTPUT);
-  digitalWrite(PIN_BUZZER_PIETON, LOW);
+  if (ledcSetup(CANAL_BUZZER_LEDC, FREQUENCE_BUZZER_PIETON_HZ, 10) == 0) {
+    Serial.println("[BUZZER] ERREUR: initialisation du canal LEDC impossible.");
+  } else {
+    ledcAttachPin(PIN_BUZZER_PIETON, CANAL_BUZZER_LEDC);
+    ledcWriteTone(CANAL_BUZZER_LEDC, 0);
+    buzzerDisponible = true;
+  }
 
   if (!etatPartage.begin()) {
     intersection.appliquerToutRouge();
